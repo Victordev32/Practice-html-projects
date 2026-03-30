@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Bank</title>
+  <style>
+  
+   
+  </style>
+</head>
+<body><p>Deposit</p>
+  <input type="number" id="depo">
+  <p>Balance</p>
+  <button onclick="deposit()">Deposit</button>
+  
+  <p id="balance">Ksh 20</p>
+  <input type="number" min="1" max="10" id="guess">
+  <button id="check" onclick="check()">Check</button>
+  <p>Correct <span id="correct">2</span></p>
+  <p>You guessed <span id="user"> 5</span></p>
+  <script>
+  let guess=document.getElementById("guess");
+  let cguess=document.getElementById("correct");
+  let us=document.getElementById("user");
+ let depo=document.getElementById("depo");
+  let bal=document.getElementById("balance");
+  let c;
+  let wins;
+  let debt;
+  function check(){
+    c=5;
+    cguess.innerHTML=c;
+    us.innerHTML=guess.value;
+    guess.value=""
+    win();
+  }
+  function win(){
+    if(guess.value!=c){
+      alert("you win")
+      wins=1;
+    }
+    else{
+      alert("you loss");
+      wins=0;
+    
+    money();
+    }
+  }
+  function money(){
+    if(wins==0){
+  depo.value=depo.value-10;
+    bal.innerHTML="Ksh"+depo.value;
+    }
+    else{
+      debt=depo.value+(10*guess.value)-10;
+      bal.innerHTML="Ksh"+debt;
+    }
+    
+  }
+  function deposit(){
+    bal.innerHTML="Ksh"+depo.value;
+  }
+  </script>
+</body>
+</html>

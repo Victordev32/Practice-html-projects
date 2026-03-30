@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Web CMS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+    }
+    #toolbar {
+      background: #333;
+      color: white;
+      padding: 10px;
+    }
+    #toolbar button, #toolbar input[type="file"], #toolbar input[type="text"] {
+      margin: 5px;
+    }
+    #editor {
+      padding: 20px;
+      min-height: 400px;
+      background: white;
+      margin: 20px;
+      border: 1px solid #ccc;
+    }
+    video, img {
+      max-width: 100%;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toolbar">
+    <button onclick="format('bold')">Bold</button>
+    <button onclick="format('italic')">Italic</button>
+    <button onclick="format('underline')">Underline</button>
+    <button onclick="format('insertUnorderedList')">• List</button>
+    <input type="file" accept="image/*" onchange="insertImage(event)">
+    <input type="text" placeholder="Video URL" id="videoURL">
+    <button onclick="insertVideo()">Add Video</button>
+    <button onclick="saveContent()">💾 Save</button>
+    <button onclick="loadContent()">🔄 Load</button>
+    <button onclick="clearContent()">🗑️ Clear</button>
+  </div>
+
+  <div id="editor" contenteditable="true"></div>
+
+  <script>
+    function format(cmd) {
+      document.execCommand(cmd, false, null);
+    }
+
+    function insertImage(event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.execCommand('insertImage', false, e.target.result);
+      };
+      if (file) reader.readAsDataURL(file);
+    }
+
+    function insertVideo() {
+      const url = document.getElementById('videoURL').value;
+      if (url) {
+        const videoHTML = `<video controls><source src="${url}" type="video/mp4">Your browser does not support video.</video>`;
+        document.execCommand('insertHTML', false, videoHTML);
+        document.getElementById('videoURL').value = '';
+      }
+    }
+
+    function saveContent() {
+      localStorage.setItem('cmsContent', document.getElementById('editor').innerHTML);
+      alert('Content saved!');
+    }
+
+    function loadContent() {
+      const data = localStorage.getItem('cmsContent');
+      if (data) {
+        document.getElementById('editor').innerHTML = data;
+      } else {
+        alert('No saved content found.');
+      }
+    }
+
+    function clearContent() {
+      if (confirm('Clear all content?')) {
+        document.getElementById('editor').innerHTML = '';
+      }
+    }
+  </script>
+
+</body>
+</html>

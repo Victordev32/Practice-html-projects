@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Lucky Bet</title>
+  
+  <style>
+  body{
+    background: blueviolet;
+    
+  }
+  .balance{
+    padding: 50px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 200px;
+    left: 50px;
+    border-radius: 5px;
+    color: blue;
+    display: none;
+  }
+  .balance b{
+    color: green;
+    font-size: 20px;
+  }
+  input{
+    outline: none;    
+  }
+  button{
+    background: blue;
+    border: none;
+    padding: 4px;
+    color: white;
+    border-radius: 4px;
+  }
+ .game{
+   padding: 30px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 200px;
+    left: 50px;
+    border-radius: 5px;
+    color: blue;
+    display: flex;
+ }
+  #display{
+   padding:30px;
+   padding: 50px;
+    background: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 100px;
+    left: 80px;
+    border-radius: 5px;
+    color: blue;
+    display: none;
+    transform: 5s;
+ }
+#mes{
+  font-weight: 800
+}  
+</style>
+</head>
+<body>
+  <div class="balance">
+    <p id="money">You are balance is <b>Ksh<span id="rem">0.00</span></b></p>
+    <input type="number"id="deposit"><br>
+    <button id="transact">Deposit</button>
+  </div>
+  <div class="game">
+    <label for="guess">Enter any number from <b>1</b> and<b> 100</b></label>
+    <input type="number" id="guess"><br>
+    <button id="try">Check</button>
+  </div>
+    <div id="display">
+      <p id="mes">Congratulations</p>
+      <p id="user">You guess 0</p>
+      <p id="c"><span id="comp">0</span></p>  
+      <button id="restart">Restart</button>
+    </div>
+  <script>
+  let ba=document.getElementById("rem");
+  let tryBtn=document.getElementById("try");
+  let  guess=document.getElementById("guess");
+  let message=document.getElementById("mes");
+  let user=document.getElementById("user");
+    let deposit=document.getElementById("deposit");
+  let comp=document.getElementById("comp");
+  let depBtn=document.getElementById("deposit");
+  let show=document.getElementById("display");
+  let game=document.querySelector(".game");
+  let c=document.getElementById("c");
+  let bank=document.querySelector(".balance");
+  comp=Math.floor(Math.random()*100);
+  tryBtn.addEventListener("click",showWin);
+  function showWin(){
+    user.innerHTML="Your guess is "+guess.value;
+    
+   show.style.display="flex";
+    game.style.display="none";
+    let vi;
+    let bet=10;  
+  }
+  function balance(){
+    if(vi!=0){
+    vi=deposit-bet;
+    ba.innerHTML=deposit.value;
+    bank.style.display="flex";   
+    }
+    else{
+      vi=0;
+      alert("please deposit")
+      return;
+    }
+  }
+  
+  
+  </script>
+</body>
+</html>

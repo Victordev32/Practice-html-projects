@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Work</title>
+</head>
+<body>
+  <h1>Work</h1>
+  <input type="text" placeholder="Write something"id="input">
+  <button id="btn">Add</button>
+  <p></p>
+  <script>
+  const btn=document.getElementById("btn");
+  let input=document.getElementById("input");
+  let display=document.querySelector("p");
+  btn.addEventListener('click',addItem);
+  function addItem(){
+    if(input.value=""){
+    display.appendChild(input.value);
+    display.innerHTML=input.value;
+    }
+  }
+  addItem();
+  </script>
+</body>
+</html>

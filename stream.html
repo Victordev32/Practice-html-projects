@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Football Streaming</title>
+    <link href="https://vjs.zencdn.net/7.15.4/video-js.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .video-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .buttons-container {
+            margin: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Live Football Stream</h1>
+    <div class="buttons-container" id="buttonsContainer">
+        <button onclick="fetchStreams()">Load Live Streams</button>
+    </div>
+    <div class="video-container">
+        <p id="res"></p>
+    </div>
+
+    <script src="https://vjs.zencdn.net/7.15.4/video.min.js"></script>
+    <script>
+    const res=document.getElementById("res")
+    alert(res)
+    const url = 'https://football-live-stream-api.p.rapidapi.com/stream.php?id=truc-tiep-tran-dau-meizhou-hakka-vs-qingdao-youth-island-2536495';
+
+    const options = {
+	method: 'GET',
+	headers: {
+		'x-rapidapi-key': '2974e998afmsh2eb1b627e17025fp185c78jsn4135863c2ae8',
+		'x-rapidapi-host': 'football-live-stream-api.p.rapidapi.com'
+	}
+};
+  async function fetchStreams() {
+    try{
+        const response=await fetch(url,options);
+        if(response.ok){
+            data=await response.json();
+            alert(data);
+        }
+        else{
+            alert(404)
+        }
+    }
+    catch(error)  
+      {
+          
+          alert(error)
+      }    
+  }
+    
+    </script>
+</body>
+</html>

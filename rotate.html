@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Rotate</title>
+  <style>
+  body{
+    background: grey;
+  }
+  .home{
+    width: 250px;
+    height:250px;
+    border-radius: 125px;
+    background: conic-gradient(red 30deg,red 310deg,grey 40deg);
+   display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 200px;
+    left: 80px;
+    animation: fort 5s infinite;
+  }
+  @keyframes fort{
+    from{
+      border-radius: 125px;
+     transform: rotate(0deg);
+      border-shadow: 200px 0px blue;
+    }
+    to{
+ 
+      transform: rotate(1800deg);
+       box-shadow:20px 0px;
+    }
+  }
+  .second{
+    width: 180px;
+    height:180px;
+    border-radius: 90px;
+    background: grey;
+  }
+  </style>
+</head>
+<body>
+  <div class="home">
+    <div class="second"></div>
+  </div>
+</body>
+</html>

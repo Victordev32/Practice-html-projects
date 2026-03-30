@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, 
+                   initial-scale=1.0">
+    <title>Document</title>
+</head>
+ 
+<body>
+    <p id="f">06:07:09</p>
+    <h1>Today</h1>
+    <script>
+    setInterval(leo,1000);
+    function leo(){
+        let time=new Date();
+       let  hour=time.getHours();
+       let min=time.getMinutes();
+       let sec=time.getSeconds();
+   let now=hour+":"+min+":"+sec;
+   document.getElementById("f").innerHTML=now;
+    }
+    leo();
+    </script>
+</body>
+ 
+</html>

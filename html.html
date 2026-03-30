@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Quiz</title>
+  <style>
+  body{
+    background: #45a;
+    font-family: 'Poppins',san-serifs;
+  }
+  #quiz{
+    background: white;
+    display: flex;
+    flex-direction: column;
+   justify-content: center;
+    align-items: center;
+    position: relative;
+    top: 200px;
+    left: 20px;
+    width: 300px;
+    height: 300px;
+    border-radius: 5px;
+  }
+  #container .btn{
+    display: block;
+    width: 150px;
+    margin: 10px;
+    background: grey- white;
+  }
+  #container .next{
+    display: block;
+    background: blue;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 2px;
+  }
+  
+  #question{
+    border-bottom: 2px solid black;
+    padding: 20px;
+    margin: 20px;
+    color: green;
+  }
+ #teb{
+   color: blue;
+ }   
+  </style>
+</head>
+<body>
+  <div id="quiz">
+    <div id="question">
+      Try this question
+    </div>
+    <div id="teb">
+      question here
+    </div>
+    <div id="container">
+      <button class="btn">A</button>
+      <button class="btn">B</button>
+      <button class="btn">C</button>
+      <button class="btn">D</button>
+      <button class="next">Next</button>
+    </div>
+    </div>
+  <script>
+  const question=[
+  {
+    q:"Where is kenya in Africa?",
+    a:[
+    text:"Western Africa" correct:false,
+      text:"southern Africa" correct:false,
+      text:"North Africa" correct:false,
+      text:" Africa" correct:true
+      ]
+  }
+  ];
+  
+  let questionElement=document.getElementById("teb");
+  let btn=document.querySelectorAll(".btn");
+  function showQuiz(){
+    questions.innerText=" b"
+  }
+  showQuiz();
+  </script>
+</body>
+</html>

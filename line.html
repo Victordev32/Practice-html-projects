@@ -1,0 +1,40 @@
+<html>
+<head>
+<title>Line</title>
+</head>
+<body>
+  <div id="first">
+    <input type="text" id="user">
+    <button id="add">Add</button>
+  </div>
+  <div id="dis">
+    
+  </div>
+  <script>
+  let input=document.getElementById("user");
+  let addBtn=document.getElementById("add");
+  let show=document.getElementById("dis");
+  let newP=document.createElement("p");
+    let newBtn=document.createElement("button")
+  addBtn.addEventListener('click',addItem);
+  function addItem(){
+    if(input.value=="")
+    { 
+      alert("Write something");
+    }
+    else{
+    newBtn.textContent="delete";
+    newP.innerHTML=input.value;
+    show.appendChild(newP);
+    show.appendChild(newBtn);
+    input.value="";
+    newBtn.addEventListener('click',removeItem);
+  }
+  }
+  function removeItem(){
+    show.removeChild(newP);
+    show.removeChild(newBtn);
+  }
+  </script>
+</body>
+</html>

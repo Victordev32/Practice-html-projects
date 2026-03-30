@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Quiz</title>
+  <style>
+  body{
+    background: red;
+    color: white;
+  }
+  </style>
+</head>
+<body>
+  <div class="quiz">
+    <div id="question">
+      Question
+    </div>
+    <div id="answer">
+      <p id="f">Answer 1</p><br>
+   <p id="f">Answer 2</p>
+    </div>
+    <input id="c" type="text">
+    <button id="submit">Check</button>
+  </div>
+  <script>
+ let questions=
+  {question:"who are you",
+    answer:[
+    "victor",
+     "alice"
+    ],
+    correct:"victor"
+  }
+  ;
+  let quiz=document.getElementById("question");
+  let answer=document.getElementById("answer");
+  let btn=document.getElementById("submit");
+ let i= document.getElementById("c");
+  btn.addEventListener('click',show);
+  function show(){
+    quiz.innerText=questions.question;
+    answer.innerText=questions.answer;
+    if(i.value!=questions.correct){
+      alert("wrong")
+    }
+    else{
+      alert("correct");
+    }
+  }
+  </script>
+</body>
+</html>

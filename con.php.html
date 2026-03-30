@@ -1,0 +1,24 @@
+<?php
+  session_start();
+  $con=mysqli_connect("localhost","root","root")
+  $message;
+  if($con){
+    $message="conmect successfully"
+  }
+  ?>
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Connection in php</title>
+</head>
+<body>
+  <h1>
+    <?php
+      $_SESSION["message"]=$message;
+      echo $message;
+      ?>
+  </h1>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Dots</title>
+  <style>
+  .large{
+    background: violet;
+    height: 200px;
+    width: 200px;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+    border-radius:5%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+  .one,.two,.three,.four{
+    width: 16px;
+    height: 16px;
+    border-radius: 25px;
+    position: absolute;
+  }
+  .one{
+    left: 40px;
+    background: white;
+  }
+  .two{
+    left: 30px;
+    animation: x 4s infinite;
+    animation-delay: ;
+  }
+  .three{
+    left: 30px;
+    animation: d 2s infinite;
+    animation-delay: 1s;
+  }
+  .four{
+    left: 30px;
+    animation: f 1s infinite;
+    animation-delay: 2s;
+  }
+  @keyframes f{
+    0%{
+      width: 16px;
+      height: 16px;
+
+      background: white;
+     
+    }
+    50%{
+      background: white;
+    }
+    100%{
+      width: 16px;
+      height: 16px;
+      background: transparent;
+    }
+  }
+  @keyframes d{
+    0%{
+      width: 16px;
+      height: 16px;
+
+      background: transparent;
+      
+      
+      
+     
+    }
+    50%{
+    
+      background: white;
+    }
+    100%{
+      width: 16px;
+      height: 16px;
+      background: white;
+    }
+  }
+  @keyframes x{
+    0%{
+      width: 16px;
+      height: 16px;
+
+      background: transparent;
+      
+      
+      
+     
+    }
+    50%{
+    
+      background: white;
+    }
+    100%{
+      width: 16px;
+      height: 16px;
+      background: white;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="large">
+    <div class="one">
+      <div class="two">
+        <div class="three">
+          <div class="four">
+    </div>
+  </div>
+</body>
+</html>

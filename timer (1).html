@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Simple Timer</title>
+  <style>
+  body{
+    background: violet;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+  }
+  .timer{
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform: translateY(50%);
+    top: 50%
+    left: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+  }
+  .container{
+    font-size: 30px;
+    color: blue;
+    width: 90%;
+    height: 30%;
+    background: pink;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+  }
+  </style>
+</head>
+<body>
+  <div class="timer">
+    <div class="container">
+      10
+    </div>
+  </div>
+  <script>
+  let i,y=setInterval(timer,1000);
+  function timer(){
+    for(i=10;i=>10;i--){
+      document.querySelector(".container").innerHTML=i;
+    }
+    
+  }
+  </script>
+</body>
+</html>

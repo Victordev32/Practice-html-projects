@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>F</title>
+  <style>
+  canvas{
+    width: 200px;
+    height: 200px;
+    background: red;
+    border: 2px solid black;
+    position: absolute;
+    top: 200px;
+    left:90px;
+  }
+  </style>
+</head>
+<body>
+  <canvas id="c">
+    
+  </canvas>
+  <script>
+  let canvas=document.getElementById("c");
+  let ctx=canvas.getContext("2d");
+  
+ ctx.beginPath();
+  ctx.lineWidth="7"
+  ctx.strokeStyle="white";
+  ctx.moveTo(100,100);
+  ctx.l5ineTo(10,10);
+  ctx.translate(20,400)
+  ctx.scale(0.5);
+   ctx.stroke();
+  
+  </script>
+</body>
+</html>

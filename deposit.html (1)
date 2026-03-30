@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deposit - Wise Chat</title>
+    <link rel="stylesheet" type="text/css" href="deposit.css">
+</head>
+<body>
+    <div class="deposit-container">
+        <h1>Deposit</h1>
+
+        <form id="deposit-form">
+            <input type="number" id="amount" placeholder="Enter Deposit Amount">
+            <button type="submit" class="button">Deposit</button>
+        </form>
+    </div>
+
+    <script src="deposit.js"></script>
+</body>
+</html>

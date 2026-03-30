@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>My league</title>
+</head>
+<body>
+  <button onclick="selectPlayer()">Select player</button>
+  <button onclick="match()">Match</button>
+  <div id="board">
+    <p>No content</p>
+  </div>
+  <script>
+  let defenders=[
+  {
+    id: 1,
+    name: "samuel",
+    team: "Top rangers"
+     ,short: "DF"
+  },
+    {
+    id: 2,
+    name: "Peter",
+    team: "Top rangers"
+       ,short: "DF"
+  }
+  ,  {
+    id: 3,
+    name: "Ali",
+    team: "Top rangers"
+    ,short: "DF"
+  }
+  ,  {
+    id: 4,
+    name: "manuel",
+    team: "Top rangers"
+    ,short: "DF"
+  }
+  ];
+  
+  let midfielders=[
+  {
+    id: 1,
+    name: "andrew",
+    team: "Top rangers"
+    ,short: "MID"
+  },
+    {
+    id: 2,
+    name: "john",
+    team: "Top rangers"
+      ,short: "MID"
+  }
+  ,  {
+    id: 3,
+    name: "Mohamed",
+    team: "Top rangers"
+    ,short: "MID"
+  }
+  ,  {
+    id: 4,
+    name: "Youngster",
+    team: "Top rangers"
+    ,short: "MID"
+  }
+  ];
+  
+  let forwards=[
+  {
+    id: 1,
+    name: "paul",
+    team: "Top rangers",
+    short: "FWD"
+    
+  },
+    {
+    id: 2,
+    name: "Aoron",
+    team: "Top rangers",
+      short: "FWD"
+  }
+  ,  {
+    id: 3,
+    name: "Victor",
+    team: "Top rangers",
+    short: "FWD"
+  }
+  ,  {
+    id: 4,
+    name: "Xavier",
+    team: "Top rangers",
+    short: "FWD"
+  }
+  ];
+  
+  let goalkeepers=[
+  {
+    id: 1,
+    name: "Sammy",
+    team: "Top rangers",
+    short: "GK"
+  },
+    {
+    id: 2,
+    name: "Juan",
+    team: "Top rangers",
+      short: "GK"
+  }
+  ,  {
+    id: 3,
+    name: "Moscow",
+    team: "Top rangers",
+    short: "GK"
+  }
+  ,  {
+    id: 4,
+    name: "Jose",
+    team: "Top rangers",
+    short: "GK"
+    
+  }
+  ];
+  
+  let select,selectcat,player;
+  let playerCategory=["all","goalkeeper","defender","midfielder","forward"];
+  let opt2=document.querySelectorAll("#playercat option")
+  let board=document.getElementById("board")
+  
+  let defmax=4;
+   let midmax=4;
+   let fwmax=2;
+  let gkmax=1;
+    
+   let newdef=[];
+   let newmid=[];
+   let newfw=[];
+  let newgk=[]
+    function selectPlayer(){
+      board.innerHTML="";
+      select=document.createElement("select");
+      select.id="playerList";
+      selectcat=document.createElement("select");
+      selectcat.id="playercat";
+      
+      playerCategory.forEach((cat)=>{
+        let opt=document.createElement("option")
+      opt.value=cat;
+      opt.innerHTML=cat;
+      selectcat.appendChild(opt);
+        
+      })
+      
+      selectcat.onchange=()=>{
+        if(selectcat.value=="defender"){
+          select.dataset.pos="def";
+          playerSelector(defenders,true)
+        }
+        else if(selectcat.value=="midfielder"){
+          select.dataset.pos="mid";
+          playerSelector(midfielders,true)
+        }
+        else if(selectcat.value=="forward"){
+          select.dataset.pos="fwd";
+          playerSelector(forwards,true)
+        }
+       else if(selectcat.value=="goalkeeper"){
+         select.dataset.pos="gk";
+          playerSelector(goalkeepers,true)
+        }
+        //else if(selectcat.value=="all"){
+          //masterSelector(goalkeepers,defenders)
+          
+        //}
+        else{
+          masterSelector(goalkeepers,defenders,midfielders,forwards)
+        }
+      }
+      
+      select.onchange=()=>{
+        
+        select.dataset.name=select.value;
+        
+        
+        selectPlayers(select)
+      }
+      board.appendChild(select);
+      board.appendChild(selectcat);
+      
+      
+    }
+  
+  
+  function playerSelector(arr,clear){
+    if(clear==true){
+      select.innerHTML="";
+    }
+    
+    arr.forEach(element=>{
+      let opt=document.createElement("option")
+      opt.value=element.name;
+      opt.dataset.name=element.name;
+      opt.innerHTML=element.name+' '+element.short;
+      
+      select.appendChild(opt);
+    })
+    
+  }
+  
+ 
+  function masterSelector(ar1,ar2,ar3,ar4){
+    playerSelector(ar1,true);
+    playerSelector(ar2);
+    playerSelector(ar3);
+    playerSelector(ar4);
+  }
+  
+ function selectPlayers(name){
+  
+   
+   if(name.dataset.pos=="def"){
+     
+     newdef.push(name.dataset.name);
+     let p=document.createElement("p")
+     p.innerHTML=name.dataset.name
+     board.appendChild(p)
+     
+    if(newdef.length>=defmax){
+     select.disabled="true";
+       alert("array is ful")
+     }
+     else{
+       select.disabled="false";
+     }
+     alert(name.dataset.pos,newdef)
+   }
+   else if(name.dataset.pos=="mid"){
+    
+     newmid.push(name.dataset.name);
+     let p=document.createElement("p")
+     p.innerHTML=name.dataset.name
+     board.appendChild(p)
+    if(newmid.length>=midmax){
+     select.disabled="true";
+       alert("array is ful")
+     }
+     
+     alert(name.dataset.pos,newmid)
+   }else if(name.dataset.pos=="fwd"){
+     newfw.push(name.dataset.name);
+     let p=document.createElement("p")
+     p.innerHTML=name.dataset.name
+     board.appendChild(p)
+    if(newfw.length>=fwmax){
+     select.disabled="true";
+       alert("array is ful")
+     }
+     
+     alert(name.dataset.pos,newfw)
+   }
+  else if(name.dataset.pos=="gk"){
+     newgk.push(name.dataset.name);
+     let p=document.createElement("p")
+     p.innerHTML=name.dataset.name
+     board.appendChild(p)
+    if(newgk.length>=gkmax){
+     select.disabled="true";
+       alert("array is ful")
+     }
+     
+     alert(name.dataset.pos,newgk)
+   }
+   else{
+  name.dataset.pos="player"
+     alert("plyer")
+   }
+ }
+  //alert(newdef);
+   
+  
+  //function arrayCheck(arr,max){
+     // if(arr.length>=max){
+       // select.disabled="true":
+     // }
+   // else{
+      select.disabled="false"
+    //}
+ // }
+  </script>
+</body>
+ </html>
+  

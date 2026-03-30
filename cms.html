@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CMS - Text & Image Manager</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .editor-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .panel-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-delete {
+            background: #e63946;
+        }
+        
+        .btn-delete:hover {
+            background: #d00000;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+        }
+        
+        .content-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .card-text {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .card-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            background-color: #f8f9fa;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .image-placeholder {
+            color: var(--gray);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simple CMS</h1>
+            <p class="subtitle">Manage text and image content without a database - all data stored in your browser</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="editor-panel">
+                <h2 class="panel-title">Create Content</h2>
+                
+                <div class="form-group">
+                    <label for="contentTitle">Title</label>
+                    <input type="text" id="contentTitle" placeholder="Enter content title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contentText">Content</label>
+                    <textarea id="contentText" placeholder="Enter your text content here"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contentImage">Image (optional)</label>
+                    <input type="file" id="contentImage" accept="image/*">
+                </div>
+                
+                <div class="image-preview" id="imagePreview">
+                    <div class="image-placeholder">
+                        <p>Image preview will appear here</p>
+                    </div>
+                </div>
+                
+                <button class="btn" id="saveBtn">Save Content</button>
+            </div>
+            
+            <div class="content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Your Content</h2>
+                </div>
+                
+                <div class="content-list" id="contentList">
+                    <div class="empty-state">
+                        <div>📋</div>
+                        <h3>No Content Yet</h3>
+                        <p>Create your first content item using the form on the left</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Simple CMS - All content is stored in your browser's localStorage | Created with HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const contentTitle = document.getElementById('contentTitle');
+        const contentText = document.getElementById('contentText');
+        const contentImage = document.getElementById('contentImage');
+        const imagePreview = document.getElementById('imagePreview');
+        const saveBtn = document.getElementById('saveBtn');
+        const contentList = document.getElementById('contentList');
+        
+        // Content storage
+        let contentItems = JSON.parse(localStorage.getItem('cmsContent')) || [];
+        
+        // Initialize the app
+        function initApp() {
+            renderContentList();
+            
+            // Event Listeners
+            saveBtn.addEventListener('click', saveContent);
+            contentImage.addEventListener('change', handleImagePreview);
+        }
+        
+        // Handle image preview
+        function handleImagePreview() {
+            const file = contentImage.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                
+                reader.readAsDataURL(file);
+            } else {
+                imagePreview.innerHTML = '<div class="image-placeholder"><p>Image preview will appear here</p></div>';
+            }
+        }
+        
+        // Save content to localStorage
+        function saveContent() {
+            const title = contentTitle.value.trim();
+            const text = contentText.value.trim();
+            
+            if (!title || !text) {
+                alert('Please fill in both title and content fields');
+                return;
+            }
+            
+            const imageFile = contentImage.files[0];
+            let imageData = null;
+            
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageData = e.target.result;
+                    createContentItem(title, text, imageData);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                createContentItem(title, text, null);
+            }
+        }
+        
+        // Create content item
+        function createContentItem(title, text, imageData) {
+            const newItem = {
+                id: Date.now(),
+                title,
+                text,
+                image: imageData,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            contentItems.unshift(newItem);
+            localStorage.setItem('cmsContent', JSON.stringify(contentItems));
+            renderContentList();
+            resetForm();
+        }
+        
+        // Reset form after save
+        function resetForm() {
+            contentTitle.value = '';
+            contentText.value = '';
+            contentImage.value = '';
+            imagePreview.innerHTML = '<div class="image-placeholder"><p>Image preview will appear here</p></div>';
+        }
+        
+        // Delete content item
+        function deleteContentItem(id) {
+            contentItems = contentItems.filter(item => item.id !== id);
+            localStorage.setItem('cmsContent', JSON.stringify(contentItems));
+            renderContentList();
+        }
+        
+        // Render content list
+        function renderContentList() {
+            if (contentItems.length === 0) {
+                contentList.innerHTML = `
+                    <div class="empty-state">
+                        <div>📋</div>
+                        <h3>No Content Yet</h3>
+                        <p>Create your first content item using the form on the left</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            contentList.innerHTML = contentItems.map(item => `
+                <div class="content-card">
+                    ${item.image ? `<img src="${item.image}" class="card-image" alt="${item.title}">` : ''}
+                    <div class="card-body">
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-text">${item.text}</p>
+                    </div>
+                    <div class="card-footer">
+                        <small>${item.timestamp}</small>
+                        <button class="btn btn-delete" onclick="deleteContentItem(${item.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Initialize the application
+        window.addEventListener('DOMContentLoaded', initApp);
+        window.deleteContentItem = deleteContentItem;
+    </script>
+</body>
+</html>

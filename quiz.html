@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Quiz</title>
+</head>
+
+<body>
+  <div id="quiz">
+    <div class="question">
+      
+    </div>
+    <div class="choices">
+      
+    </div>
+    <button id="next">Next</button>
+    
+  </div>
+  <script>
+  let quizCont=document.getElementById("quiz")
+  let quiz=document.querySelector(".question")
+  let choices=document.querySelector(".choices")
+  let cbtn=document.querySelectorAll(".choices button")
+ let nextBtn=document.querySelector("#next")
+  
+ let question=[
+  {
+    q:"1+1",
+    choices:
+    [
+    {a:"2",c:true},
+    {a:"4",c:false}
+    ]
+  }
+  ]
+  let iq=0
+  
+  
+  function loadQuiz(iq){
+    quiz.innerHTML=question[iq].q
+    question[iq].choices.forEach(choice=>{
+      let btn=document.createElement("button")
+      
+      btn.innerHTML=choice.a
+      btn.dataset.correct=choice.c
+      
+      choices.appendChild(btn)
+    })
+  }
+ choices.onclick=(e)=>{
+   e.preventDefault()
+    if(e.target.tagName=="BUTTON"){
+      if(e.target.dataset.correct=="true"
+    }
+   else{
+     alert(e.target.tagName)
+   }
+  }
+  
+  
+  window.onload=loadQuiz(iq)
+  </script>
+</body>
+</html>

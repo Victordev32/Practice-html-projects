@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Quiz</title>
+  <style>
+  body{
+    background: red;
+    color: white;
+  }
+  </style>
+</head>
+<body>
+  <div class="quiz">
+    <div id="question">
+      Question
+    </div>
+    <div id="answer">
+      <p id="f">Answer 1</p>
+   <p id="f">Answer 2</p>
+    </div>
+    <button id="submit">Check</button>
+  </div>
+  <script>
+  //let questions=[
+  {
+    question:'Who is the president of kenya';
+  text: 'William Ruto' right: true;
+    text: 'Wafula chebukati' right:false;
+  }
+  ];
+  let quiz=document.getElementById("question");
+  let answer=document.getElementById("answer");
+  let btn=document.getElementById("submit");
+  btn.addEventListener('click',show);
+  function show(){
+    quiz.innerHTML="questions.question";
+  }
+  show();
+  </script>
+</body>
+</html>

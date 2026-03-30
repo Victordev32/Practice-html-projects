@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Try apoend</title>
+</head>
+<body>
+  <div id="g">
+  <p>Nothing</p>
+    <button onclick="x()">x</button>
+    </div>
+  <script>
+  function x(){
+    let g=document.getElementById("g")
+   let p=document.createElement("p")
+    
+    p.textContent="i am here";
+    g.appendChild(p)
+  }
+  </script>
+</body>
+</html>

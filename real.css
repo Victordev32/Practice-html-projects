@@ -1,0 +1,40 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const cardContainer = document.querySelector('#card-container');
+    const card = document.querySelector('#card');
+    const result = document.querySelector('#result');
+    const betForm = document.querySelector('#bet-form');
+    let odds = 1;
+
+    betForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const betAmount = parseInt(document.querySelector('#bet-amount').value);
+
+        if (!isNaN(betAmount)) {
+            card.style.animationDuration = (4 - 0.2 * odds) + 's';
+            card.style.animationDelay = (0.5 * odds) + 's';
+
+            let cardColor = Math.random() < 0.5 ? 'red' : 'black';
+            let cardSymbol = "&#x1F0A" + Math.floor(Math.random() * 10 + 1) + cardColor.charAt(0).toUpperCase();
+
+            card.innerHTML = cardSymbol;
+            result.textContent = '';
+
+            if (cardColor === 'red') {
+                result.textContent = 'Congratulations! You won ' + (betAmount * (odds + 1)) + ' coins.';
+            } else {
+                result.textContent = 'Oops! You lost ' + betAmount + ' coins.';
+            }
+
+            odds++;
+            setTimeout(resetGame, 5000);
+        }
+    });
+
+    function resetGame() {
+        card.style.animation = '';
+        card.innerHTML = '';
+        result.textContent = '';
+        odds = 1;
+    }
+});

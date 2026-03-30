@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Bet</title>
+  <style>
+  body{
+    background: rebeccapurple;
+    color: white;
+  }
+  #money{
+    background: purple;
+    margin-bottom: 30px;
+    padding: 27px;
+    border-radius: 50px;
+    box-shadow: 2px 2px 2px 2px grey;
+  }
+ #money button{
+ border: 0px;
+    background: green;
+    color: white;
+    padding: 4px;
+    border-radius: 4px;
+  }
+  input{
+    background: white;
+    outline: none;
+    color: black;
+    border-left: 0px;
+    border-right: 0px;
+    border-top: 0px;
+    border-bottom: 12px white;
+  }
+ #pot{
+   background: #a0f;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+ }
+  #pot button{
+    background: #f40;
+    border: none;
+    padding: 5px;
+    margin: 12px;
+  }
+  #pot input{
+    margin: 32px;
+  }
+  #checker{
+    background: #e1f;
+    position: absolute;
+    width: 50vh;
+    height: 20vh;
+    left:30px;
+    display: flex;
+    justify-content: center;
+  }
+  </style>
+</head>
+<body>
+  <div id="money">
+    <div id="input">
+      <p>Enter amount to deposit</p>
+      <input type="number" id="initial" required>
+      <button type="submit"id="deposit">Deposit</button>
+    </div>
+    <p id="warning">Deposit sucessful!</p>
+    <p id="balance">You balance is Ksh 0.00</p>
+  </div>
+  <div id="pot">
+    <p>Enter number between 1 and 9</p>
+    <input type="number"id="lucky" required>
+    <p>Enter bet amount</p>
+    <input type="number" id="bet" required><br>
+    <button id="check">Draw</button>
+  </div>
+  <script>
+  let initial=document.getElementById("initial");
+  </script>
+</body>
+</html>

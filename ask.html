@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Quiz</title>
+</head>
+<body>
+  <div id="question">
+    question
+  </div>
+  <div id="amswer">
+    <button class="btn">1</button><br>
+    <button class="btn">2</button><br>
+    <button class="btn">3</button><br>
+    <button class="btn">4</button>
+    <p id="w">It is correct</p>
+  </div>
+  <script>
+  let q=document.getElementById("question");
+  let a=document.getElementById("answer");  
+  let p=document.querySelectorAll(".btn");
+  let quiz=[
+  {question:"Where is africa?",
+    choices:[{text:"Europe",correct:false},
+    {text:"Asia",correct:false},
+    {text:"Africa",correct:true},
+    {text:"America",correct:false}
+    ]
+  }
+  ];
+  function my(){
+  q.innerHTML=quiz[0].question;
+    p.forEach(answer);
+   function answer(button,index){
+     button.innerHTML=quiz[0].choices[index].text
+    }
+  }
+  my();
+  p.addEventListener("click",check);
+  function check(button){
+    if(quiz[0].choices[index].correct=false)
+    {
+      alert("Wrong");
+    }
+  }
+  </script>
+</body>
+</html>

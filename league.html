@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>League Table</title>
+  <style>
+  body{
+    background: #3dadef;
+  }
+   .board{
+     padding: 4px;
+     background: linear-gradient(36deg,red,purple);
+   }
+  .main{
+    background: white;
+  }
+ .main span{
+    color: blue;
+    width: 60px;
+  }
+  
+  
+  
+  
+ 
+  </style>
+</head>
+<body>
+  <div class="board">
+
+    <table>
+      <tr>
+        <th>Pos</th>
+        <th>Team</th>
+        <th>P</th>
+        <th>W</th>
+        <th>D</th>
+        <th>L</th>
+        <th>GF</th>
+        <th>GA</th>
+        <th>GD</th>
+        <th>Points</th>
+      </tr>
+    </table>
+      
+    </div>
+  
+  <script>
+  const teams=[
+  {
+    name: "Parrot fc",
+    played: 20,
+    won: 15,
+    draw: 3,
+    loss: 2,
+    gf: 45,
+    ga: 30,
+     position: 1
+  },{
+    position: 2,
+    name: "Newborn fc",
+    played: 20,
+    won: 16,
+    draw: 0,
+    loss: 4,
+    gf: 34,
+    ga: 20
+
+  },{ 
+   position: 3,
+    name: "Young Atlas",
+    played: 20,
+    won: 14,
+    draw: 3,
+    loss: 3,
+    gf: 24,
+    ga: 22
+
+  }
+    ,
+  ];
+
+  const table=document.querySelector("table");
+  teams.map((team)=>{
+    
+    table.innerHTML+=`<tr>
+                  <td>${team.position}</td>
+               <td>${team.name}</th>
+    <td>${team.played}</td>
+    <td>${team.won}</td>
+      <td>${team.draw}</td>
+      <td>${team.loss}</td>
+      <td>${team.gf}</td>
+      <td>${team.ga}</td>
+      <td>${team.gf-team.ga}</td>
+      <td>${team.won*3+team.draw}</td>
+                </tr>`;
+    
+  }
+  )
+  </script>
+</body>
+</html>

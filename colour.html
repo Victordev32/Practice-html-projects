@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+  body{
+    background-color: purple;
+    color: white;
+  }
+  #blue{
+    background-color: blue;
+    border: none;
+    color: white;
+    border-radius: 15%;
+    padding: 15px;
+  }
+  #green{
+    background-color: green;
+    border: none;
+    color: white;
+    border-radius: 15%;
+    padding: 15px;
+  }
+  #try{
+    padding: 25px;
+    background-color: black;
+  </style>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>color</title>
+</head>
+<body>
+  
+  <h1 id="myhead">
+    color
+  </h1>
+  <p id="try">Try changing colors</p>
+  <button  id="blue">Blue</button>
+  <button id="green">Green</button>
+  <script>
+  let tryXx=document.getElementById("try");
+  let bluBtn=document.getElementById("blue");
+  let greBtn=document.getElementById("green");
+  let myHead=document.getElementById("myhead");
+  bluBtn.addEventListener('click',changeB);
+  greBtn.addEventListener('click',changeG);
+  function changeB(){
+    tryXx.style.color="blue";
+    tryXx.style.backgroundColor="white";
+    myHead.style.padding="25px";
+    myHead.style.backgroundColor="yellow";
+    myHead.style.color="blue";
+   }
+  function changeG(){
+    tryXx.style.color="green";
+    tryXx.style.backgroundColor="lightgrey";
+    myHead.style.padding="25px";
+    myHead.style.backgroundColor="indigo";
+    myHead.style.color="green";
+   }
+  </script>
+</body>
+</html>

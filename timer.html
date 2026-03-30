@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Bar</title>
+  <style>
+  body{
+    background: white;
+    
+  }
+  .first{
+   background: conic-gradient(blue 3.6deg,white 0deg);
+   width: 200px;
+  height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: 180px;
+    left: 90px;
+    border-radius: 50%;
+  }
+  .second{
+    width: 150px;
+    height: 150px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+  }
+  
+  </style>
+</head>
+<body>
+  <div class="first">
+    <div class="second">
+      0%
+    </div>
+  </div>
+  <script>
+  let outer=document.querySelector(".first");
+let inner=document.querySelector(".second");
+  let initial=0;
+  let end=88;
+  let increase=setInterval(go,10);
+  function go(){
+    initial++;
+    inner.textContent=initial+'%';
+    outer.style.background='conic-gradient(blue '+initial*3.6+'deg,white 0deg)'
+    if(initial==end){
+      clearInterval(increase);
+    }
+  }
+  </script>
+</body>
+</html>

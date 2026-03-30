@@ -1,0 +1,64 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+body{
+  background: wheat;
+  max-width: 98%;
+}
+.container{
+  display: grid;
+  grid-template-columns: repeat( 2,200px);
+  gap: 30px;
+  align-items: center;
+  margin-top: 7px;
+}
+.card{
+  height: 100px;
+  background: yellowgreen;
+  text-align: center;
+}
+.space{
+  padding: 15px;
+}
+button{
+  background: blue;
+  border: none;
+  padding: 6px;
+  color: white;
+  border-radius: 4px;
+}
+.zoom{
+  position: absolute;
+  transform: translate(-50%,-50%);
+  top:50%;
+  left:50%;
+  padding: 59px;
+}
+.cart{
+  position: fixed;
+  background: black;
+  top: 0;
+  bottom: 0;
+  left: 700px;
+  right: 0px;
+  color: white;
+  max-width: 90%;
+}
+.list{
+  display: flex;
+  justify-content: space-around;
+  margin: 6px;
+
+}
+#cart{
+  margin: 10px;
+  padding: 16px;
+  border-radius: 0px;
+  background: grey;
+}
+.on{
+  left: 70px;
+}

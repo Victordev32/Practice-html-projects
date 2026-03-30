@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>portfolio</title>
+  <style>
+  body{
+    background: linear-gradient(purple,violet);
+    height: 100%;
+    overflow: none;
+  }
+  #header{
+    background: green;
+    width: 50%;
+    height: 300px;
+    font-size: 20px;
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+  }
+  li{
+    list-style: none;
+    color: white;
+    margin: 20px;
+  }
+  li a{
+    text-decoration: none;
+    color:white;
+  margin-left: -20px;
+  }
+  #option{
+    position: relative;
+    top: 2px;
+    left: 110px;
+    color: white;
+    width: 50px;
+    background: blue;
+    padding: 4px;
+    border-radius: 2px;
+  }
+  section{
+    color: white;
+   
+      
+  }
+  img{
+    width: 90px;
+    height: 80px;
+    border-radius: 45px;
+    position: absolute;
+    top: 64px;
+    left: 30px;
+    overflow: 2rem;
+  }
+  #home{
+    display: flex;
+    padding: 40px;
+    color: green;
+    justify-content: center;
+    background: white;
+    background-size: cover;
+    background-width: 100%
+    align- items: center;
+    flex-direction: column;
+    margin: 60px 6px 10px 7px;
+    height: 200px;
+    box-shadow: solid white;
+    font-weight: 200;
+    border-radius: 40px;
+  }
+  #name{
+    color: blue;
+    font-weight: 400
+  }
+  h1{
+    font-weight: 80
+  }
+  #info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: red;
+    padding: 20px;
+    color: pink;
+    margin-bottom: 3px;
+    border-radius: 2%
+ }
+  #education{
+    background: pink;
+    padding:1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: grey;
+    border-radius: 5px;
+  }
+ #html{
+   width: 190px;
+   height:8px;
+   position: absolute;
+   top: 770px;
+   left: 100px;
+   background:white;
+   border-radius: 4px;
+ }
+  #progress{
+    display: flex;
+    flex-direction: column;
+    background: grey;
+    
+      
+  }
+  #se{
+    background: blue;
+    width: 105px;
+    height:8px;
+   position: absolute;
+   top: 770px;
+   left: 100px;
+    border-radius: 4px;
+   
+  }
+  #progress p{
+    padding-left:20px;
+  }
+  
+ 
+  </style>
+</head>
+<body>
+  <div id="header">
+    <div id="menu">
+      <span id="option">Menu</span>
+      <nav id="list">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Me</a></li>
+          <li><a href="#">Education</a></li>
+          <li><a href="#">Progress</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+    <section id="home">
+      <img src="IMG_20240124_143913_248~2.jpg"alt="myphoto">
+      <h1>
+        My name is <span id="name">Victor Ngetich</span>
+      </h1>
+      <p id="display">Software engineering student from<br></p>Muranga University of Technology</p>
+    </section>
+        <section id="info">
+          <h2>Services</h2>
+          <p id="my">
+            Developing software solution for </p><p>long-lasting dominance in business
+          </p>
+        </section>
+    <section id="education">
+      <h1>Education</h1>
+      <p>Undergraduate student of</p><p> Bachelor of Science in Software Engineering</p>
+    </section>
+    <section id="progress">
+      <p>Html<span id="html">
+      </span><span id="se"></span></p>
+      <p>Css<span id="css"></span></p>
+      <p>Javascript<span id="js"></span></p>
+    </section>
+    <section id="contact">
+      <p>Tel No.0743836477</p>
+      <a href="#">Gmail</a>
+    </section>
+  <script>
+  let menu=document.getElementById("option");
+  let ourMenu=document.getElementById("header");
+  menu.addEventListener("click",()=>{
+    ourMenu.style.display="none"
+  })
+  </script>
+</body>
+</html>

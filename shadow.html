@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>shadow</title>
+  <style>
+  body{
+    background: green;
+  }
+  
+  p{
+    background: white;
+    width: 35px;
+    height: 20px;
+    border-radius:21px;
+    top: 200px;
+    box-shadow: 1px 1px 10px black;
+  }
+  .span1{
+    position: absolute;
+    top: 18px;
+    left: 10px;
+    width:15px;
+    height: 15px;
+    background: blue;
+    border-radius:15px;
+  }
+  .span2{
+    
+    background: black;
+     position: absolute;
+    top: 18px;
+    left: 25px;
+    width:15px;
+    height: 15px;
+    border-radius:15px;
+    display: none;
+  }
+  p:hover{
+    background: green;
+  }
+  p:hover .span2{
+    display: block;
+  }
+  p:hover .span1{
+    display: none;
+  }
+  </style>
+ 
+</head>
+<body>
+  <p>
+    <span class="span1"></span>
+     <span class="span2"></span>
+  </p>
+</body>
+</html>

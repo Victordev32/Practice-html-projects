@@ -1,0 +1,43 @@
+body{
+  background-color: white;
+}
+.main{
+  background
+  width: 100%;
+  height: 500px;
+  display: flex;
+}
+.menu{
+  background: green;
+  width:200px;
+  position: relative;
+  margin-left: 0px;
+}
+li{
+  list-style: none;
+  margin-left:-30px;
+  padding: 10px;
+}
+a{
+  text-decoration: none;
+  color: antiquewhite;
+  position: relative;
+  left: 0px;
+  top: 20px;
+  padding: 20px;
+  font-size:25px;
+}
+span{
+  width: 50px;
+  height: 20px;
+  color: black;
+  background: blue;
+  position: absolute;
+  top: 20px;
+  left: 160px;
+  color: white;}
+
+
+body:hover .menu{
+  display: none;
+}

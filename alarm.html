@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>My alarm</title>
+</head>
+<body>
+  <input id="time" type="time">
+  <audio controls>
+    <source src="/storage/emulated/0/Xender/audio/ruger_bad_man_looking_good_in_dior_lyrics_mp3_55355.mp3">
+  </audio>
+  <button onclick="setAlarm()">Set Alarm</button>
+  <p>23/09/2024</p>
+  <script>
+  let now=setInterval(myTime,1000);
+  let p=document.querySelector("p");
+  let time=document.getElementById("time");
+  let a=document.querySelector("audio");
+  let t;
+  function myTime(){
+  let c=new Date();
+  let h=c.getHours();
+  let mi=c.getMinutes();
+  let s=c.getSeconds()
+    am_pm='AM'
+  
+ am_pm= h<12?"AM":"PM"
+  s=s<10?"0"+s:s
+      mi=mi<10?"0"+mi:mi;
+  h=h<10?"0"+h:h;
+ t=h+":"+mi+" "+am_pm;
+    p.innerHTML=t;
+  }
+  function setAlarm(){
+    if(c==time.value){
+      a.play();
+    }
+  }
+  setAlarm();
+  
+  </script>
+</body>
+</html>

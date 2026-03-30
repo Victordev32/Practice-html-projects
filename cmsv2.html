@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Simple CMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --success: #2ec4b6;
+            --warning: #ff9f1c;
+            --danger: #e71d36;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 25px rgba(67, 97, 238, 0.25);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 15px;
+            position: relative;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .editor-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .content-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .panel-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            background: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+        }
+        
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+        
+        .tool-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .tool-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tool-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .editor-content {
+            min-height: 200px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 25px;
+        }
+        
+        .editor-content:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+        }
+        
+        .editor-content a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .editor-content ul, .editor-content ol {
+            padding-left: 30px;
+            margin: 10px 0;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.03);
+        }
+        
+        .upload-area i {
+            font-size: 2.5rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 120px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+        }
+        
+        .preview-item img, .preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        
+        .remove-btn:hover {
+            opacity: 1;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.25);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.35);
+        }
+        
+        .btn i {
+            font-size: 1.1rem;
+        }
+        
+        .btn-delete {
+            background: var(--danger);
+            box-shadow: 0 4px 15px rgba(231, 29, 54, 0.2);
+        }
+        
+        .btn-delete:hover {
+            background: #c1121f;
+            box-shadow: 0 6px 20px rgba(231, 29, 54, 0.3);
+        }
+        
+        .content-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .media-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .media-container img, .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .content-card:hover .media-container img,
+        .content-card:hover .media-container video {
+            transform: scale(1.05);
+        }
+        
+        .media-count {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-content {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .card-content a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .card-content ul, .card-content ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        
+        .card-footer {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            opacity: 0.2;
+            margin-bottom: 25px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 1rem;
+            margin-top: 30px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .video-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .video-input input {
+            flex-grow: 1;
+        }
+        
+        .video-input button {
+            padding: 0 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-pen-nib"></i> Enhanced Content Manager</h1>
+            <p class="subtitle">Create and manage rich content with text formatting, multiple images, and videos - no database required</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="editor-panel">
+                <h2 class="panel-title"><i class="fas fa-edit"></i> Create Content</h2>
+                
+                <div class="form-group">
+                    <label for="contentTitle"><i class="fas fa-heading"></i> Title</label>
+                    <input type="text" id="contentTitle" placeholder="Enter content title">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-text-height"></i> Content</label>
+                    <div class="editor-toolbar" id="toolbar">
+                        <button class="tool-btn" data-command="bold" title="Bold"><i class="fas fa-bold"></i></button>
+                        <button class="tool-btn" data-command="italic" title="Italic"><i class="fas fa-italic"></i></button>
+                        <button class="tool-btn" data-command="underline" title="Underline"><i class="fas fa-underline"></i></button>
+                        <button class="tool-btn" data-command="insertUnorderedList" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                        <button class="tool-btn" data-command="insertOrderedList" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                        <button class="tool-btn" data-command="createLink" title="Insert Link"><i class="fas fa-link"></i></button>
+                        <button class="tool-btn" data-command="formatBlock" data-value="H2" title="Heading"><i class="fas fa-heading"></i></button>
+                        <button class="tool-btn" data-command="formatBlock" data-value="P" title="Paragraph"><i class="fas fa-paragraph"></i></button>
+                    </div>
+                    <div class="editor-content" id="contentEditor" contenteditable="true"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-images"></i> Add Images (max 5)</label>
+                    <div class="upload-area" id="imageUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag & drop images</p>
+                        <input type="file" id="contentImages" accept="image/*" multiple style="display: none;">
+                    </div>
+                    <div class="preview-container" id="imagePreview"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> Add Video</label>
+                    <div class="video-input">
+                        <input type="text" id="videoUrl" placeholder="Enter YouTube or Vimeo URL">
+                        <button id="addVideoBtn">Add</button>
+                    </div>
+                    <div class="preview-container" id="videoPreview"></div>
+                </div>
+                
+                <button class="btn" id="saveBtn"><i class="fas fa-save"></i> Save Content</button>
+            </div>
+            
+            <div class="content-panel">
+                <h2 class="panel-title"><i class="fas fa-file-alt"></i> Your Content</h2>
+                <div class="content-list" id="contentList">
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>No Content Yet</h3>
+                        <p>Create your first content item using the form on the left</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Enhanced Simple CMS | All content stored in your browser's localStorage | Created with HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const contentTitle = document.getElementById('contentTitle');
+        const contentEditor = document.getElementById('contentEditor');
+        const contentImages = document.getElementById('contentImages');
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const videoUrl = document.getElementById('videoUrl');
+        const videoPreview = document.getElementById('videoPreview');
+        const addVideoBtn = document.getElementById('addVideoBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const contentList = document.getElementById('contentList');
+        const toolbar = document.getElementById('toolbar');
+        
+        // Content storage
+        let contentItems = JSON.parse(localStorage.getItem('cmsContent')) || [];
+        let uploadedImages = [];
+        let uploadedVideos = [];
+        
+        // Initialize the app
+        function initApp() {
+            renderContentList();
+            setupEventListeners();
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            saveBtn.addEventListener('click', saveContent);
+            addVideoBtn.addEventListener('click', addVideo);
+            
+            // Image upload handling
+            imageUploadArea.addEventListener('click', () => contentImages.click());
+            contentImages.addEventListener('change', handleImageUpload);
+            
+            // Rich text editor commands
+            toolbar.querySelectorAll('.tool-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const command = button.dataset.command;
+                    const value = button.dataset.value;
+                    document.execCommand(command, false, value);
+                    contentEditor.focus();
+                });
+            });
+            
+            // Link creation
+            document.querySelector('[data-command="createLink"]').addEventListener('click', () => {
+                const url = prompt('Enter the URL:');
+                if (url) {
+                    document.execCommand('createLink', false, url);
+                }
+            });
+            
+            // Drag and drop for images
+            imageUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                imageUploadArea.style.borderColor = var('--primary');
+                imageUploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+            });
+            
+            imageUploadArea.addEventListener('dragleave', () => {
+                imageUploadArea.style.borderColor = var('--border');
+                imageUploadArea.style.backgroundColor = '';
+            });
+            
+            imageUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                imageUploadArea.style.borderColor = var('--border');
+                imageUploadArea.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length) {
+                    contentImages.files = e.dataTransfer.files;
+                    handleImageUpload();
+                }
+            });
+        }
+        
+        // Handle image upload
+        function handleImageUpload() {
+            const files = contentImages.files;
+            
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    if (uploadedImages.length >= 5) {
+                        alert('You can only add up to 5 images');
+                        break;
+                    }
+                    
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            uploadedImages.push(e.target.result);
+                            renderImagePreviews();
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+        }
+        
+        // Add video
+        function addVideo() {
+            const url = videoUrl.value.trim();
+            if (!url) return;
+            
+            // Simple validation for YouTube and Vimeo URLs
+            const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/;
+            const vimeoRegex = /^(https?:\/\/)?(www\.)?vimeo\.com\/.+$/;
+            
+            if (youtubeRegex.test(url) || vimeoRegex.test(url)) {
+                uploadedVideos.push(url);
+                renderVideoPreviews();
+                videoUrl.value = '';
+            } else {
+                alert('Please enter a valid YouTube or Vimeo URL');
+            }
+        }
+        
+        // Render image previews
+        function renderImagePreviews() {
+            imagePreview.innerHTML = '';
+            uploadedImages.forEach((img, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${img}" alt="Preview">
+                    <div class="remove-btn" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </div>
+                `;
+                imagePreview.appendChild(previewItem);
+            });
+            
+            // Add remove functionality
+            document.querySelectorAll('.preview-item .remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    uploadedImages.splice(index, 1);
+                    renderImagePreviews();
+                });
+            });
+        }
+        
+        // Render video previews
+        function renderVideoPreviews() {
+            videoPreview.innerHTML = '';
+            uploadedVideos.forEach((url, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <video controls>
+                        <source src="${url}" type="video/mp4">
+                    </video>
+                    <div class="remove-btn" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </div>
+                `;
+                videoPreview.appendChild(previewItem);
+            });
+            
+            // Add remove functionality
+            document.querySelectorAll('.preview-item .remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    uploadedVideos.splice(index, 1);
+                    renderVideoPreviews();
+                });
+            });
+        }
+        
+        // Save content to localStorage
+        function saveContent() {
+            const title = contentTitle.value.trim();
+            const content = contentEditor.innerHTML;
+            
+            if (!title || !content || content === '<br>') {
+                alert('Please fill in both title and content fields');
+                return;
+            }
+            
+            const newItem = {
+                id: Date.now(),
+                title,
+                content,
+                images: [...uploadedImages],
+                videos: [...uploadedVideos],
+                timestamp: new Date().toLocaleString()
+            };
+            
+            contentItems.unshift(newItem);
+            localStorage.setItem('cmsContent', JSON.stringify(contentItems));
+            renderContentList();
+            resetForm();
+        }
+        
+        // Reset form after save
+        function resetForm() {
+            contentTitle.value = '';
+            contentEditor.innerHTML = '';
+            uploadedImages = [];
+            uploadedVideos = [];
+            imagePreview.innerHTML = '';
+            videoPreview.innerHTML = '';
+            contentImages.value = '';
+            videoUrl.value = '';
+        }
+        
+        // Delete content item
+        function deleteContentItem(id) {
+            contentItems = contentItems.filter(item => item.id !== id);
+            localStorage.setItem('cmsContent', JSON.stringify(contentItems));
+            renderContentList();
+        }
+        
+        // Render content list
+        function renderContentList() {
+            if (contentItems.length === 0) {
+                contentList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>No Content Yet</h3>
+                        <p>Create your first content item using the form on the left</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            contentList.innerHTML = contentItems.map(item => `
+                <div class="content-card">
+                    <div class="media-container">
+                        ${renderMediaPreview(item)}
+                        ${item.images.length + item.videos.length > 0 ? 
+                            `<div class="media-count">
+                                ${item.images.length} image${item.images.length !== 1 ? 's' : ''} 
+                                ${item.videos.length ? `• ${item.videos.length} video${item.videos.length !== 1 ? 's' : ''}` : ''}
+                            </div>` : ''
+                        }
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${item.title}</h3>
+                        <div class="card-content">${item.content}</div>
+                        <span class="tag">${formatDate(item.timestamp)}</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-date">Created: ${item.timestamp}</div>
+                        <button class="btn btn-delete" onclick="deleteContentItem(${item.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Render media preview for content card
+        function renderMediaPreview(item) {
+            if (item.videos.length > 0) {
+                return `<video controls><source src="${item.videos[0]}" type="video/mp4"></video>`;
+            } else if (item.images.length > 0) {
+                return `<img src="${item.images[0]}" alt="${item.title}">`;
+            } else {
+                return `<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#f0f2f5;color:#a0aec0;">
+                    <i class="fas fa-image" style="font-size:3rem;"></i>
+                </div>`;
+            }
+        }
+        
+        // Format date for tag
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        
+        // Initialize the application
+        window.addEventListener('DOMContentLoaded', initApp);
+        window.deleteContentItem = deleteContentItem;
+    </script>
+</body>
+</html>
